@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <title>Electronic Management Store</title>
+</head>
+<body>
+    <header class="bg-dark text-white text-center py-4">
+        <h1>Electronic Management Store</h1>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li class="nav-item"><a class="nav-link text-white" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#products">Products</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#about">About Us</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <section id="home" class="text-center">
+            <h2>Welcome to Our Store</h2>
+            <p>Your one-stop shop for all electronic devices.</p>
+        </section>
+
+        <section id="products" class="my-4">
+            <h2 class="text-center">Products</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Smartphone">
+                        <div class="card-body">
+                            <h5 class="card-title">Smartphone</h5>
+                            <p class="card-text">Latest smartphone with all the features you need.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Smartphone')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Laptop">
+                        <div class="card-body">
+                            <h5 class="card-title">Laptop</h5>
+                            <p class="card-text">Powerful laptop for all your computing needs.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Laptop')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Smart Watch">
+                        <div class="card-body">
+                            <h5 class="card-title">Smart Watch</h5>
+                            <p class="card-text">Track your health and stay connected.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Smart Watch')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Headphones">
+                        <div class="card-body">
+                            <h5 class="card-title">Headphones</h5>
+                            <p class="card-text">Noise-canceling headphones for an immersive experience.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Headphones')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Charger">
+                        <div class="card-body">
+                            <h5 class="card-title">Charger</h5>
+                            <p class="card-text">Fast charging adapter for all devices.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Charger')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Mobile Case">
+                        <div class="card-body">
+                            <h5 class="card-title">Mobile Case</h5>
+                            <p class="card-text">Stylish and protective mobile case.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Mobile Case')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Bluetooth Speaker">
+                        <div class="card-body">
+                            <h5 class="card-title">Bluetooth Speaker</h5>
+                            <p class="card-text">Portable speaker with great sound quality.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Bluetooth Speaker')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Gaming Console">
+                        <div class="card-body">
+                            <h5 class="card-title">Gaming Console</h5>
+                            <p class="card-text">Next-gen gaming console with exclusive titles.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Gaming Console')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Tablet">
+                        <div class="card-body">
+                            <h5 class="card-title">Tablet</h5>
+                            <p class="card-text">Versatile tablet for work and play.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Tablet')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/300" class="card-img-top" alt="Webcam">
+                        <div class="card-body">
+                            <h5 class="card-title">Webcam</h5>
+                            <p class="card-text">High-definition webcam for video calls.</p>
+                            <button class="btn btn-primary" onclick="addToCart('Webcam')">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="my-4">
+            <h2 class="text-center">About Us</h2>
+            <p class="text-center">We are dedicated to providing the best electronic products at affordable prices.</p>
+        </section>
+
+        <section id="contact" class="my-4">
+            <h2 class="text-center">Contact Us</h2>
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" class="form-control" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea class="form-control" id="message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <p>&copy; 2024 Electronic Management Store. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

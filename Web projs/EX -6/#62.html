@@ -1,0 +1,130 @@
+#62
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #5f6163;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 700px;
+            display: flex;
+            justify-content: space-between;
+        }
+        #calculator {
+            flex: 1;
+            padding-right: 20px;
+            border-right: 2px solid #ccc;
+        }
+        #result {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-left: 20px;
+            color: #008CBA;
+        }
+        h1 {
+            color: #008CBA;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        input[type="text"] {
+            width: 80px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result p {
+            margin: 10px 0;
+            font-weight: bold;
+            color: #004d40;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="calculator">
+        <h1>Body mass index (BMI)</h1>
+        <p>A measure of body fat in adults</p>
+        <fieldset>
+            <label for="weight">Weight</label>
+            <input type="text" id="weight" /> kg<br />
+            <label for="height">Height</label>
+            <input type="text" id="height" /> cm<br />
+            <button onclick="calculate();">Get BMI!</button>
+        </fieldset>
+    </div>
+    <div id="result">
+        <p>Your BMI is: <span id="score"></span></p>
+        <p>Your body type is: <span id="type"></span></p>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        // Get the input values
+        var weight = parseFloat(document.getElementById("weight").value);
+        var height = parseFloat(document.getElementById("height").value);
+
+        // Check if the inputs are valid numbers
+        if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+            document.getElementById("score").innerText = "Invalid input!";
+            document.getElementById("type").innerText = "";
+            return;
+        }
+
+        // Calculate the BMI
+        var bmi = weight / (height * height);
+        bmi = bmi.toFixed(2); // Round to 2 decimal places
+
+        // Determine the body type based on BMI
+        var bodyType = "";
+        if (bmi < 18) {
+            bodyType = "Underweight";
+        } else if (bmi >= 18 && bmi <= 25) {
+            bodyType = "Normal";
+        } else if (bmi > 25 && bmi <= 30) {
+            bodyType = "Overweight";
+        } else if (bmi > 30) {
+            bodyType = "Obese";
+        }
+
+        // Update the DOM with the results
+        document.getElementById("score").innerText = bmi;
+        document.getElementById("type").innerText = bodyType;
+    }
+</script>
+
+</body>
+</html>

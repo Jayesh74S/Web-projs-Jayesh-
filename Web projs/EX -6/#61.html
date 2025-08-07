@@ -1,0 +1,117 @@
+#61
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Length Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #636465;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        #container {
+            display: flex;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 600px;
+            text-align: left;
+        }
+        #inputSection {
+            flex: 1;
+            padding-right: 20px;
+            border-right: 2px solid #ccc;
+        }
+        #resultSection {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-left: 20px;
+            color: #008CBA;
+        }
+        h1 {
+            color: #4CAF50;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #resultSection p {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <div id="inputSection">
+        <h1>Find Shortest & Longest Word</h1>
+        <fieldset>
+            Enter a sentence: <input type="text" id="inputString" /><br />
+            <button onclick="findWords();">Find Words</button>
+        </fieldset>
+    </div>
+    <div id="resultSection">
+        <p>Shortest Word: <span id="shortest"></span></p>
+        <p>Longest Word: <span id="longest"></span></p>
+    </div>
+</div>
+
+<script>
+    function findWords() {
+        // Get the input value
+        var inputString = document.getElementById("inputString").value;
+
+        // Split the string into an array of words
+        var words = inputString.split(' ');
+
+        // Initialize variables for the shortest and longest words
+        var shortest = words[0];
+        var longest = words[0];
+
+        // Iterate over the words to find the shortest and longest
+        for (var i = 1; i < words.length; i++) {
+            if (words[i].length < shortest.length) {
+                shortest = words[i];
+            }
+            if (words[i].length > longest.length) {
+                longest = words[i];
+            }
+        }
+
+        // Display the results
+        document.getElementById("shortest").innerHTML = shortest;
+        document.getElementById("longest").innerHTML = longest;
+    }
+</script>
+
+</body>
+</html>

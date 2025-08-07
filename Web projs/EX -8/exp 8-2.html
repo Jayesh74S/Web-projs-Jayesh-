@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Electronic Store</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #2d3e50;
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+        }
+        .container {
+            width: 90%;
+            margin: 30px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .product {
+            background: white;
+            border: 1px solid #ccc;
+            width: 22%;
+            margin-bottom: 20px;
+            padding: 15px;
+            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .product img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: contain;
+        }
+        .product h3 {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .product button {
+            background-color: #2d3e50;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        .product button:hover {
+            background-color: #1b2a39;
+        }
+        .product:hover {
+            transform: scale(1.05);
+        }
+        .cart {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2d3e50;
+            color: white;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+        .cart span {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to Our Online Electronic Store</h1>
+</header>
+
+<div class="cart">Cart: <span>0</span></div>
+
+<div class="container">
+    <!-- Product 1 -->
+    <div class="product">
+        <img src="smartphone.jpeg" alt="Product 1">
+        <h3>Smartphone</h3>
+        <p>$499.99</p>
+        <button>Add to Cart</button>
+    </div>
+    
+    <!-- Product 2 -->
+    <div class="product">
+        <img src="smart tv.jpeg" alt="Product 2">
+        <h3>Smart TV</h3>
+        <p>$999.99</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product">
+        <img src="laptop.jpg" alt="Product 3">
+        <h3>Laptop</h3>
+        <p>$799.99</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product">
+        <img src="headphones.avif" alt="Product 4">
+        <h3>Headphones</h3>
+        <p>$199.99</p>
+        <button>Add to Cart</button>
+    </div>
+</div>
+
+<script>
+$(document).ready(function(){
+    let cartCount = 0;
+
+    // Hover effect for the header
+    $('header').hover(function(){
+        $(this).css('background-color', '#1b2a39');
+    }, function(){
+        $(this).css('background-color', '#2d3e50');
+    });
+
+    // Show/Hide Effect on Cart
+    $('.cart').click(function(){
+        $(this).fadeToggle();
+    });
+
+    // Add to cart functionality
+    $('button').click(function(){
+        cartCount++;
+        $('.cart span').text(cartCount);
+        $(this).closest('.product').find('img').fadeOut(300).fadeIn(300);
+    });
+
+    // Toggle cart visibility
+    $('.cart').hover(function(){
+        $(this).css('background-color', '#1b2a39');
+    }, function(){
+        $(this).css('background-color', '#2d3e50');
+    });
+
+    // Slide up and down effect for products
+    $('.product').hover(function(){
+        $(this).find('img').slideUp(200).slideDown(200);
+    });
+
+    // Animate button color change on hover
+    $('.product button').hover(function(){
+        $(this).animate({ backgroundColor: '#1b2a39' }, 200);
+    }, function(){
+        $(this).animate({ backgroundColor: '#2d3e50' }, 200);
+    });
+});
+</script>
+
+</body>
+</html>

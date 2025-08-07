@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Move Car Image</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ text-align: center;
+ background-color: #f0f0f0;
+ margin: 0;
+ padding: 20px;
+ }
+ #container {
+ position: relative;
+ width: 100%;
+ height: 300px;
+ border: 2px solid #333;
+ background-color: #fff;
+ overflow: hidden;
+ margin: 0 auto; /* Center container horizontally */
+ }
+ #img {
+ position: absolute;
+ width: 100px;
+ height: 50px;
+ }
+ button {
+ margin: 10px;
+ padding: 10px 20px;
+ font-size: 16px;
+ cursor: pointer;
+ }
+ </style>
+</head>
+<body>
+ <h1>Move the Car Image!</h1>
+ <div id="container">
+ <img id="img" src="CAR.jpg">
+ </div>
+ <br>
+ <button onclick="move()">Move</button>
+ <button onclick="stop()">Stop</button>
+ <script>
+ var imgObj;
+ var animate;
+ function init() {
+ imgObj = document.getElementById('img');
+ imgObj.style.position = 'absolute'; // Corrected position to 'absolute'
+ imgObj.style.left = '0px';
+ }
+ function moveRight() {
+ var currentLeft = parseInt(imgObj.style.left, 10);
+ imgObj.style.left = (currentLeft + 1) + 'px';
+ animate = setTimeout(moveRight, 10); // Call moveRight every 10ms
+ }
+ function move() {
+ clearTimeout(animate); // Clear any previous animations
+ moveRight(); // Start moving
+ }
+ function stop() {
+ clearTimeout(animate); // Stop the current animation
+ }
+ window.onload = init; // Corrected to just 'init'
+ </script>
+</body>
+</html>

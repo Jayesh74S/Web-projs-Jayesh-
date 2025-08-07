@@ -1,0 +1,111 @@
+#63
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Farm</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #5d5e5f;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        #container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 600px;
+        }
+        h1 {
+            color: #4CAF50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        input[type="text"] {
+            width: 50px;
+            padding: 5px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #garden {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: left;
+        }
+        .fruit {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <h1>Fruit Farm</h1>
+    <div>
+        Rows: <input type="text" id="rows" />
+        Columns: <input type="text" id="columns" /> <br />
+        <button onclick="grow();">Plant Garden</button>
+    </div>
+    <div id="result">
+        <h3>Garden Layout</h3>
+        <div id="garden"></div>
+    </div>
+</div>
+
+<script>
+    function grow() {
+        // Get the number of rows and columns
+        var rows = parseInt(document.getElementById("rows").value);
+        var columns = parseInt(document.getElementById("columns").value);
+
+        // Array containing the fruit images
+        var fruits = ["1f.", "ex62.jpeg", "ex63.jpeg", "ex64.jpeg", "ex65.jpeg"];
+
+        // Clear any previous garden layout
+        var garden = document.getElementById("garden");
+        garden.innerHTML = "";
+
+        // Create the grid of fruit images
+        for (var i = 0; i < rows; i++) {
+            for (var j = 0; j < columns; j++) {
+                // Generate a random index to select either "apple" or "orange"
+                var randomIndex = Math.floor(Math.random() * fruits.length);
+
+                // Create an image element
+                var img = document.createElement("img");
+                img.src = fruits[randomIndex];
+                img.width = 100;
+                img.height = 100;
+                img.className = "fruit";
+
+                // Append the image to the garden div
+                garden.appendChild(img);
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

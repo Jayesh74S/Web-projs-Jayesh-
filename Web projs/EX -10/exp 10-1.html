@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="productApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Inventory System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script>
+        var app = angular.module('productApp', []);
+
+        app.controller('ProductController', function($scope) {
+            $scope.products = [];
+
+            // Add a new product to the array
+            $scope.addProduct = function() {
+                if ($scope.productName && $scope.productPrice) {
+                    $scope.products.push({
+                        name: $scope.productName,
+                        price: parseFloat($scope.productPrice)
+                    });
+                    $scope.productName = '';
+                    $scope.productPrice = '';
+                } else {
+                    alert("Please enter both product name and price.");
+                }
+            };
+
+            // Delete a product from the array
+            $scope.deleteProduct = function(index) {
+                $scope.products.splice(index, 1);
+            };
+        });
+    </script>
+</head>
+<body ng-controller="ProductController">
+
+    <h1>Product Inventory System</h1>
+
+    <div class="form-container">
+        <h2>Add New Product</h2>
+        <label for="productName">Product Name:</label>
+        <input type="text" id="productName" ng-model="productName" placeholder="Enter product name">
+
+        <label for="productPrice">Product Price:</label>
+        <input type="number" id="productPrice" ng-model="productPrice" placeholder="Enter product price">
+
+        <button ng-click="addProduct()">Add Product</button>
+    </div>
+
+    <div class="table-container" ng-if="products.length > 0">
+        <h2>Product List</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Product Name</th>
+                    <th>Price ($)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="product in products track by $index">
+                    <td>{{$index + 1}}</td>
+                    <td>{{product.name}}</td>
+                    <td>{{product.price | currency}}</td>
+                    <td><button class="delete-btn" ng-click="deleteProduct($index)">Delete</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-container" ng-if="products.length == 0">
+        <h2>No products added yet!</h2>
+    </div>
+
+</body>
+</html>

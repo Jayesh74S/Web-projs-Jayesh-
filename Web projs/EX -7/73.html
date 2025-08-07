@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>ONLINE ELECTRONIC STORE</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ text-align: center;
+ margin: 0;
+ padding: 20px;
+ background-color: #6d6b6b;
+ }
+ h1 {
+ color: #f90404;
+ margin-bottom: 20px;
+ }
+ #paral {
+ font-size: 16px; /* Initial font size */
+ transition: font-size 0.3s ease, color 0.3s ease; /* Smooth transition for font size and color
+change */
+ color: #4ee053;
+ padding: 10px;
+ background-color: #df0e0e;
+ border: 1px solid #3f3e3e;
+ border-radius: 5px;
+ display: inline-block;
+ cursor: pointer; /* Change cursor to pointer to indicate it's interactive */
+ }
+ #paral:hover {
+ color: #000; /* Change text color on hover */
+ }
+ </style>
+</head>
+<body>
+ <h1>ONLINE ELECTRONIC STORE</h1>
+ <p id="paral" onmouseover="incSize()" onmouseout="decSize()">
+ BUY NOW FOR FREEE!!!(NOT A SCAM) </p>
+ <script>
+ // Define function to increase font size
+ function incSize() {
+ document.getElementById("paral").style.fontSize = "28px";
+ }
+ // Define function to decrease font size
+ function decSize() {
+ document.getElementById("paral").style.fontSize = "16px";
+ }
+ </script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.header {
+  background-color: rgb(121, 117, 117);
+  color: rgb(245, 5, 5);
+  text-align: center;
+  padding: 10px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.col {
+  width: 20%;
+  padding: 0px;
+  text-align: center;
+}
+
+.img-container {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.img-container img {
+  width: 100%;
+  height: auto;
+}
+
+.order-form {
+  border: 0px solid #141313;
+  padding: 50px;
+}
+
+.order-form h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.order-form label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.order-form select, 
+.order-form input[type="number"] {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #151515;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+.button {
+  background-color: #47ef4d;
+  color: rgb(13, 13, 13);
+  padding: 12px 20px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-top: 10px;
+  display: block;
+  width: 100%;
+}
+
+.bill {
+  border: 1px solid #000000;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.bill h2 {
+  margin-bottom: 10px;
+}
+
+.bill .total {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>CAKE SHOP</h1>
+  </div>
+
+  <div class="row">
+    <div class="col">
+      <div class="img-container">
+        <img src="color.jpeg" alt="Color Cake">
+      </div>
+      <h3>Color Cake - Rs. 300</h3>
+    </div>
+    <div class="col">
+      <div class="img-container">
+        <img src="brown.jpeg" alt="Brown Cake">
+      </div>
+      <h3>Brown Cake - Rs. 200</h3>
+    </div>
+    <div class="col">
+      <div class="img-container">
+        <img src="milk.jpeg" alt="Milky Cake">
+      </div>
+      <h3>Milky Cake - Rs. 500</h3>
+    </div>
+    <div class="col">
+      <div class="img-container">
+        <img src="black.jpeg" alt="Black Forest Cake">
+      </div>
+      <h3>Black Forest Cake - Rs. 350</h3>
+    </div>
+  </div>
+
+  <div class="order-form">
+    <h2>Order Cake</h2>
+    <label for="color-cake">Color Cake (Quantity):</label>
+    <input type="number" id="color-cake-quantity" value="2">
+    <label for="color-cake-weight">Color Cake (Weight):</label>
+    <select id="color-cake-weight">
+      <option value="500">500g</option>
+      <option value="1000">1 kg</option>
+      <option value="2000">2kg</option>
+    </select>
+    
+    <label for="brown-cake">Brown Cake (Quantity):</label>
+    <input type="number" id="brown-cake-quantity" value="1">
+    <label for="brown-cake-weight">Brown Cake (Weight):</label>
+    <select id="brown-cake-weight">
+      <option value="500">500g</option>
+      <option value="1000">1kg</option>
+      <option value="2000">2kg</option>
+    </select>
+
+    <label for="milky-cake">Milky Cake (Quantity):</label>
+    <input type="number" id="milky-cake-quantity" value="2">
+    <label for="milky-cake-weight">Milky Cake (Weight):</label>
+    <select id="milky-cake-weight">
+      <option value="500">500g</option>
+      <option value="1000">1 kg</option>
+      <option value="2000">2kg</option>
+    </select>
+
+    <label for="black-forest-cake">Black Forest Cake (Quantity):</label>
+    <input type="number" id="black-forest-cake-quantity" value="1">
+    <label for="black-forest-cake-weight">Black Forest Cake (Weight):</label>
+    <select id="black-forest-cake-weight">
+      <option value="500">500g</option>
+      <option value="1000">1kg</option>
+      <option value="2000">2kg</option>
+    </select>
+
+    <button class="button" onclick="calculateTotal()">Place Order</button>
+  </div>
+
+  <div class="bill">
+    <h2>Purchase Order Bill!!</h2>
+    <div class="total">Total Price: Rs. <span id="total-price">0.00</span></div>
+  </div>
+
+</div>
+
+<script>
+function calculateTotal() {
+  var colorCakeQuantity = parseInt(document.getElementById("color-cake-quantity").value);
+  var colorCakeWeight = parseInt(document.getElementById("color-cake-weight").value);
+  
+  var brownCakeQuantity = parseInt(document.getElementById("brown-cake-quantity").value);
+  var brownCakeWeight = parseInt(document.getElementById("brown-cake-weight").value);
+
+  var milkyCakeQuantity = parseInt(document.getElementById("milky-cake-quantity").value);
+  var milkyCakeWeight = parseInt(document.getElementById("milky-cake-weight").value);
+
+  var blackForestCakeQuantity = parseInt(document.getElementById("black-forest-cake-quantity").value);
+  var blackForestCakeWeight = parseInt(document.getElementById("black-forest-cake-weight").value);
+
+  // Update prices based on weight (assumed prices per kg)
+  var colorCakePrice = colorCakeWeight * 300 / 1000; // Rs. 300 per kg
+  var brownCakePrice = brownCakeWeight * 200 / 1000; // Rs. 200 per kg
+  var milkyCakePrice = milkyCakeWeight * 500 / 1000; // Rs. 500 per kg
+  var blackForestCakePrice = blackForestCakeWeight * 350 / 1000; // Rs. 350 per kg
+
+  var totalPrice = (colorCakeQuantity * colorCakePrice) + 
+                   (brownCakeQuantity * brownCakePrice) + 
+                   (milkyCakeQuantity * milkyCakePrice) + 
+                   (blackForestCakeQuantity * blackForestCakePrice);
+
+  document.getElementById("total-price").innerHTML = totalPrice.toFixed(2);
+}
+</script>
+
+</body>
+</html>

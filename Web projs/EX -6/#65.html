@@ -1,0 +1,84 @@
+#65
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Flip</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #656464;
+        }
+        .container {
+            text-align: center;
+            border: 2px solid black;
+            padding: 20px;
+            background-color: rgb(153, 235, 13);
+            border-radius: 10px;
+        }
+        img {
+            width: 150px;
+            height: 150px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            color: white;
+            background-color: rgb(9, 102, 4);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: darkblue;
+        }
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+            color: black;
+        }
+        span {
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Heads or Tails?</h1>
+   
+    <img src="coin.png" id="coin" alt="coin" /> <br />
+    <button id="flip">Flip!</button>
+   
+    <p>Heads Total: <span id="num_heads">0</span></p>
+    <p>Tails Total: <span id="num_tails">0</span></p>
+</div>
+
+<script>
+    let headsCount = 0;
+    let tailsCount = 0;
+
+    document.getElementById("flip").addEventListener("click", function() {
+        const randomFlip = Math.random() < 0.5 ? "heads" : "tails";
+        document.getElementById("coin").src = randomFlip + "cs.jpeg";
+
+        if (randomFlip === "heads") {
+            headsCount++;
+            document.getElementById("num_heads").textContent = headsCount;
+        } else {
+            tailsCount++;
+            document.getElementById("num_tails").textContent = tailsCount;
+        }
+    });
+</script>
+
+</body>
+</html>

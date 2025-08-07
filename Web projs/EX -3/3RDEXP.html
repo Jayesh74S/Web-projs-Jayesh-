@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Page Design</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0% 15%;
+            font-size: medium;
+        }
+        .banner {
+            background-color: #02008C;
+            width: 98%;
+            color: white;
+            text-align: center;
+            padding: 1%;
+
+        }
+
+        .karunya-image-block{
+            width: 100%;
+        }
+
+
+        .about{
+            width: 100%;
+            background-color: #0918f0;
+            color: rgb(0, 0, 0);
+            text-align: center;
+            padding: 1%; 
+            width: 97.9%;
+  font-size: 100%;
+        }
+        .image-block {
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 33.01%;
+        }
+
+        .menu-block{
+            width: 100%;
+        }
+
+        .image {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: opacity 0.3s ease;
+        }
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .image-block:hover .image-overlay {
+            opacity: 1;
+        }
+        .text-overlay {
+            position: absolute;
+top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: rgb(9, 9, 9);
+        }
+        .caption{
+            position: absolute;
+            margin-top: -0.1;
+            top: 0;
+            left: 0;
+            width: 96.4%;
+            background-color: rgba(62, 61, 61, 0.773);
+            color: rgb(21, 20, 20);
+            padding: .4rem;
+            text-align: center;
+        }
+        .caption_lib{
+            margin-top: -0.1;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width:96%;
+            background-color: rgba(62, 61, 61, 0.773);
+            color: rgb(21, 24, 223);
+            padding: .4rem;
+            text-align: center;
+        }
+        .aboutlife{
+            font-size: 20px;
+            text-align: justify;
+            margin-top: -0.1%;
+            margin-bottom: 0%;
+            background-color: #69f009;
+color: rgb(0, 0, 0);
+            height: 337px;
+            width: 46%;
+            float: left;
+            font-size: medium;
+            padding: 2%;
+        }
+        .lifeheading{
+            text-align: left;
+            padding-bottom: 20px;
+            font-size: 20px;
+        }
+        .life{
+            margin-top:-0.1%;
+            float: left;
+            width: 50%;
+            }
+        .lower-info-block{
+            width: 100%;
+            float: left;
+        }
+    </style>
+</head>
+<body>
+    <!--main -->
+    <div class="body">
+
+<!--child 1-->
+                <div class="banner"> 
+                    <h2>ONLINE ELECTRONIC STORE</h2>
+                </div>
+            
+                <!--child 2-->
+            <div class="karunya-image-block"> 
+                <tr>
+                    <center> <img src = "hwws.jpg" alt="karunya" width = "1060" height = "500"></center>
+                </tr>
+            </div>
+
+            <!--child 3-->
+            <div class="about">
+                <h2>About Us</h2>
+                <p>Each day, we are committed to providing helpful and superior customer satisfaction in the communities we serve, revolutionizing the independent segment of our industry and being the #1 hardware distributor in the convenience hardware industry. We're dedicated to being the best provider of products, services and operating methods to convenience ELECTRONIC retailers.</p>
+            </div>
+
+            <!--child 4-->
+            <div class="menu-block">
+                <div class="image-block">
+                    <img src= "mouse.jpeg" width = "700" height = "500" alt="CSE" class="image">
+                    <div class="caption">MOUSE</div>
+                    <div class="image-overlay">
+                        <div class="text-overlay">RAZER V2 PRO GAMING MOUSE</div>
+                    </div>
+                </div>
+    
+                <div class="image-block">
+                    <img src="keyboard.webp" width = "7000" height = "1500" alt="Library" class="image">
+                    <div class="caption_lib">KEYBOARD</div>
+                    <div class="image-overlay">
+                        <div class="text-overlay">RAZER BLACK WIDOW GAMING KEYBOARD</div>
+                    </div>
+                </div>
+    
+                <div class="image-block">
+                    <img src="monitor.webp" width = "700" height = "500" alt="Biotechnology" class="image">
+                    <div class="caption">MONITOR</div>
+                    <div class="image-overlay">
+  <div class="text-overlay">SAMSUNG G8</div>
+                    </div>
+                </div>
+    
+            </div>
+
+            <!--child 5-->
+            <div class="lower-info-block">
+                <div class="aboutlife">
+                    <h3 class="lifeheading">CPU SPECS</h3>
+                    <p>AMD Ryzen 9 7950X3D
+                        The AMD Ryzen 9 7950X3D is a top choice for gamers, featuring:
+                        <br>
+                        Cores/Threads: 16 cores, 32 threads
+                        <br>
+                        Base Clock: 4.2GHz
+                        <br>
+                        Boost Clock: Up to 5.7GHz
+                        <br>
+                        Cache: 96MB of L3 3D V-Cache
+                        <br>
+                        TDP: 170W
+                    </p>
+                </div>
+                <div class="life">
+                    <img src="cpu.jpeg" width = "100%" height="380" >
+                </div>
+            </div>
+
+            <!--child 5-->
+            <div class="lower-info-block">
+                <div class="life">
+                    <img src="mac.jpg" width = "100%" height="380" >
+                </div>
+                <div class="aboutlife">
+                    <h3 class="lifeheading">16-inch MacBook Pro with M3 Max</h3>
+                    <p>
+                        General Specifications:
+                        <br>
+                        Model: MacBook Pro (16-inch, 2023)
+                        <br>
+                        Processor: Apple M3 Max chip
+                        <br>
+                        Up to 40-core GPU
+                        <br>
+                        Up to 16-core Neural Engine
+                        <br>
+                        400GB/s memory bandwidth
+                        <br>
+                        Memory: Up to 96GB of unified memory
+                        <br>
+                        Storage: Up to 8TB SSD
+                        <br>
+                        Battery Life: Up to 22 hours of video playback, up to 15 hours of web browsing
+                        <br>
+                        Display:
+                        16.2-inch Liquid Retina XDR display
+                        <br>
+                        3456-by-2234 native resolution at 254 pixels per inch
+                        <br>
+                        1000 nits sustained brightness, 1600 nits peak brightness (HDR)
+                        <br>
+                        ProMotion technology with adaptive refresh rates up to 120Hz
+                        
+                    </p>
+        </div>
+</body>
+</html>

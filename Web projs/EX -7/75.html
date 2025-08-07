@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Student Information</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ margin: 20px;
+ background-color: #f5f5f5;
+ color: #333;
+ }
+ h1 {
+ text-align: center;
+ color: #007BFF;
+ }
+ #student-list {
+ max-width: 800px;
+ margin: 0 auto;
+ padding: 20px;
+ background-color: #fff;
+ border-radius: 8px;
+ box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+ }
+ .student {
+ margin-bottom: 15px;
+ padding: 10px;
+ border: 1px solid #ddd;
+ border-radius: 4px;
+ background-color: #fafafa;
+ }
+ .student:nth-child(even) {
+ background-color: #f0f0f0;
+ }
+ .student:nth-child(odd) {
+ background-color: #e9ecef;
+ }
+ </style>
+</head>
+<body>
+ <h1>Student Information</h1>
+ <div id="student-list"></div>
+ <script>
+ // Create an array of student objects
+ var students = [
+ { name: 'John Wich', regno: 'UR13CS129', dob: '20-Apr-1995' },
+ { name: 'Walter White', regno: 'UR14CS456', dob: '05-Jan-1998' },
+ { name: 'Victor Doom', regno: 'UR15CS789', dob: '12-Dec-2001' }
+ ];
+ // Function to categorize and display student information
+ function displayStudents() {
+ var studentList = document.getElementById('student-list');
+ studentList.innerHTML = ''; // Clear any existing content
+ // Iterate through the array of students
+ for (var i = 0; i < students.length; i++) {
+ var student = students[i];
+ var dobYear = new Date(student.dob).getFullYear();
+ // Categorize students based on the year of birth
+ var ageCategory = (dobYear < 2000) ? 'born before 2000' : 'born after 2000';
+ // Create a new paragraph element for each student
+ var p = document.createElement('p');
+ p.className = 'student';
+ p.textContent = `${student.name}'s Register Number is ${student.regno} (born
+${ageCategory})`;
+ // Append the paragraph to the student list container
+ studentList.appendChild(p);
+ }
+ }
+ // Call the function to display students
+ displayStudents();
+ </script>
+</body>
+</html>

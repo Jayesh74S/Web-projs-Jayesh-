@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Digital Clock</title>
+ <style>
+ body {
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ background-color: #282c34;
+ margin: 0;
+ color: #61dafb;
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ }
+ #time {
+ font-size: 4em;
+ border: 2px solid #61dafb;
+ padding: 20px;
+ border-radius: 10px;
+ background-color: #20232a;
+ }
+ h1 {
+ font-size: 2em;
+ color: #61dafb;
+ margin-bottom: 20px;
+ text-align: center;
+ }
+ </style>
+</head>
+<body>
+ <div>
+ <h1>Digital Clock!</h1>
+ <span id="time"></span>
+ </div>
+ <script>
+ // Define the function to display the time
+ function display() {
+ // Get current time
+ var d = new Date();
+ var hours = d.getHours();
+ var minutes = d.getMinutes();
+ var seconds = d.getSeconds();
+ // Format time with leading zeros
+ hours = hours < 10 ? '0' + hours : hours;
+ minutes = minutes < 10 ? '0' + minutes : minutes;
+ seconds = seconds < 10 ? '0' + seconds : seconds;
+ // Update the time display
+ document.getElementById('time').textContent = hours + ':' + minutes + ':' + seconds;
+ }
+ // Call the display function every one second
+ setInterval(display, 1000);
+ // Call the function once to display the time immediately
+ display();
+ </script>
+</body>
+</html>

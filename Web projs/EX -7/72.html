@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Dynamic Background</title>
+ <style>
+ body {
+ transition: background-color 1s ease; /* Smooth transition for background color change */
+ }
+ </style>
+</head>
+<body>
+ <h1>Dynamic Background!</h1>
+ <script>
+ // Define the function to set a random background color
+ function setBackgroundColor() {
+ // Generate random color components
+ var red = Math.floor(Math.random() * 255);
+ var green = Math.floor(Math.random() * 255);
+ var blue = Math.floor(Math.random() * 255);
+ // Create the RGB color string
+ var color = "rgb(" + red + "," + green + "," + blue + ")";
+ // Set the background color of the body
+ document.body.style.backgroundColor = color;
+ }
+ // Call the setBackgroundColor function every 30 seconds (30000 milliseconds)
+ setInterval(setBackgroundColor, 30000);
+ // Call the function once to set the initial background color
+ setBackgroundColor();
+ </script>
+</body>
+</html>

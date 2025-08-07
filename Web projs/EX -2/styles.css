@@ -1,0 +1,354 @@
+/* || RESET */
+@import url('https://fonts.googleapis.com/css2?family=Carter+One&display=swap');
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: "Carter One", system-ui;
+    color: white;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    overflow-y: hidden;
+    height: auto;
+}
+
+input,
+button,
+textarea {
+    font: inherit;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* Background Image */
+.bg-image {
+    background-image: url('hw2.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Header */
+.title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.name {
+    font-size: 3em;
+    color: #0af4f4;
+    margin: 0;
+    animation: fadeIn 2s ease-in-out; /* Animation */
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Navigation */
+nav {
+    margin-top: 20px;
+}
+
+.nav__ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.nav__a {
+    color: #000000;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.2em;
+    position: relative;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.nav__a:hover {
+    color: #ffcc00;
+    transition: color 0.3s ease;
+}
+
+.nav__a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 2px;
+    background-color: #ffcc00;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.nav__a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Forms */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    position: relative;
+}
+
+.form-container {
+    background: rgba(0, 0, 3, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 0 20px;
+    min-width: 300px;
+    top: -50px;
+    animation: slideIn 1s ease-in-out;
+}
+
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hide Register Form Initially */
+.hidden {
+    display: none;
+}
+
+/* Button Hover Effects */
+button {
+    background-color: #007BFF;
+    color: #350c0c;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Form Link Animation */
+form p a {
+    color: #007BFF;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+form p a:hover {
+    color: #0056b3;
+}
+
+/* || BACKGROUND IMAGE || */
+.bg-image {
+    background-image: url("Bg\ tech.jpg"); /* Correcting the path */
+    height: 100vh; /* Ensuring it covers the full viewport height */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 0;
+}
+
+/* || HEADER */
+.title {
+    color: rgb(240, 127, 7);
+    text-shadow: 
+        -1px -1px 0 #0000002a,  
+         1px -1px 0 #0000002a,
+        -1px  1px 0 #0000002a,
+         1px  1px 0 #0000002a;
+    padding: 1em;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-name {
+    font-size: 1.7em;
+    font-weight: bold;
+    margin-left: 1em;
+    display: flex;
+    align-items: center;
+}
+
+.logo-name img {
+    margin-right: 15px;
+}
+
+.nav__ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 1rem;
+    margin: 0;
+    padding-left: 10px;
+    margin-right: 4em;
+}
+
+.nav__ul li {
+    margin-left: 15px;
+    font-size: 1.2rem;
+}
+
+.nav__a {
+    color: rgba(237, 25, 2, 0.736);
+    text-shadow: 
+        -1px -1px 0 #0000002a,  
+         1px -1px 0 #0000002a,
+        -1px  1px 0 #0000002a,
+         1px  1px 0 #0000002a;
+    text-decoration: none;
+}
+
+.nav__a:hover {
+    color: #b6e2b9;
+    text-shadow: 
+        -1px -1px 0 #0000002a,  
+         1px -1px 0 #0000002a,
+        -1px  1px 0 #0000002a,
+         1px  1px 0 #0000002a;
+    text-decoration: none;
+}
+
+/* || BODY || */
+
+.body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    margin: 0;
+    z-index: 1;
+}
+/*
+.container {
+    width: 300px;
+    padding: 0px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}*/
+
+h2 {
+    color: #f00909;
+    text-shadow: 
+    -1px -1px 0 #0000002a,  
+     1px -1px 0 #0000002a,
+    -1px  1px 0 #0000002a,
+     1px  1px 0 #0000002a;
+    text-align: center;
+}
+
+label {
+    color: #7b4877;
+    text-shadow: 
+        -1px -1px 0 #0000002a,  
+         1px -1px 0 #0000002a,
+        -1px  1px 0 #0000002a,
+         1px  1px 0 #0000002a;
+    margin-top: 10px;
+}
+
+input {
+    background-color: rgba(255, 255, 255, 0.1);
+    width: 100%;
+    padding: 8px;
+    border: none;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+input:focus {
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.404);
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #fbf9f9a4;
+    color: #d91515;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #f80909;
+}
+
+p {
+    color: #e9929f;
+    text-shadow: 
+        -1px -1px 0 #0000002a,  
+         1px -1px 0 #0000002a,
+        -1px  1px 0 #0000002a,
+         1px  1px 0 #0000002a;
+    text-align: center;
+}
+
+a {
+    color: #112fdba4;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: none;
+    color: #0e0ed5;
+}
+
+.hidden {
+    display: none;
+}
+1000 nits sustained brightness, 1600 nits peak brightness (HDR)
+<br>
+ProMotion technology with adaptive refresh rates up to 120Hz
+</p>
+</div>
+</div>
+
+</div>
